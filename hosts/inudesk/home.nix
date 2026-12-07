@@ -23,7 +23,6 @@
 		inputs.inu-shell.packages.${pkgs.stdenv.hostPlatform.system}.default
 
 		# Theming
-		pywalfox-native
 		papirus-icon-theme
 		kdePackages.qt6ct
 		nwg-look
@@ -34,9 +33,8 @@
 		# Mail
 		protonmail-desktop
 
-		# Music Players
-		# inputs.sone.packages.${pkgs.stdenv.hostPlatform.system}.default # poop ass vibe coded shit slop that takes up 100% processing power on ONE THREAD when i scroll on a FUCKING page (replace when tidal comes out with a native client, or a better one is available)
-		# tidal-hifi # this one just doesn't work and tries to like load the page multiple times a second and fails every time?
+		# Chat
+		fluxer-bin
 
 		# Video & Image Editing
 		kdePackages.kdenlive
@@ -55,12 +53,22 @@
 		# Video & Audio Player
 		vlc
 
+		# Music Streaming
+		inputs.sone.packages.${pkgs.stdenv.hostPlatform.system}.default
+
 		# Godot
 		godotPackages_4_7.godot
 		godotPackages_4_7.godot-mono
 
 		# Unity
 		unityhub
+
+		# IDE
+		zed-editor
+		jetbrains-toolbox
+
+		# Game Audio
+		inputs.fmod-studio.packages.${pkgs.stdenv.hostPlatform.system}.default
 
 		# Game Modding
 		(prismlauncher.override {
@@ -107,6 +115,35 @@
 		protonup-qt
 	];
 
+	programs.noctalia = {
+		enable = true;
+		extraPackages = [ pkgs.gpu-screen-recorder pkgs.slurp ];
+
+		settings = {
+			theme = {
+				mode = "dark";
+				source = "builtin";
+				builtin = "Catppuccin";
+			};
+
+			plugins = {
+        enabled = [ "noctalia/screen_recorder" ];
+        source = [
+          {
+            name = "official";
+            kind = "path";
+            location = "${inputs.noctalia-plugins}";
+            enabled = true;
+          }
+        ];
+      };
+      plugin_settings."noctalia/screen_recorder" = {
+        frame_rate = 30;
+        show_cursor = false;
+      };
+		};
+	};
+
 	# Hyprland
 	wayland.windowManager.hyprland = {
 		enable = true;
@@ -139,16 +176,7 @@
 		};
 	};
 
-	# Theming
-	## Cursor
-	home.pointerCursor = {
-		enable = true;
-		gtk.enable = true;
-		package = pkgs.posy-cursors;
-		name = "Posy_Cursor_Black";
-		size = 24;
-	};
-	## GTK
+	# GTK
 	gtk = {
 		enable = true;
 		iconTheme = {
@@ -156,7 +184,8 @@
 			package = pkgs.papirus-icon-theme;
 		};
 	};
-	## Qt
+	
+	# Qt
 	qt = {
 		enable = true;
 		platformTheme.name = "qtct";
@@ -183,51 +212,6 @@
 			];
 		};
 	};
-	## Color Palette
-	programs.wallust = {
-		enable = true;
-		settings = {
-			backend = "wal";
-			palette = "dark16";
-			color_space = "lch";
-			fallback_generator = "complementary";
-
-			templates = {
-				wal = { src = "wal.json"; dst = "~/.cache/wal/colors.json"; };
-
-				quickshell = { src = "quickshell.qml"; dst = "~/.config/quickshell/singletons/Config.qml"; };
-
-				gtk3 = { src = "gtk.css"; dst = "~/.config/gtk-3.0/colors.css"; };
-				gtk4 = { src = "gtk.css"; dst = "~/.config/gtk-4.0/colors.css"; };
-
-				alacritty = { src = "alacritty.toml"; dst = "~/.config/alacritty/colors.toml"; };
-
-				vscode = { src = "vscode.json"; dst = "~/.cache/wallust/colors.json"; };
-				vscode2 = { src = "vscode"; dst = "~/.cache/wallust/colors"; };
-			};
-		};
-	};
-
-	### Templates
-	home.file.".config/wallust/templates/wal.json" = { source = ./wallust-templates/wal.json; force = true; };
-
-	home.file.".config/wallust/templates/quickshell.qml" = { source = ./wallust-templates/quickshell.qml; force = true; };
-
-	home.file.".config/wallust/templates/gtk.css" = { source = ./wallust-templates/gtk.css; force = true; };
-
-	home.file.".config/wallust/templates/alacritty.toml" = { source = ./wallust-templates/alacritty.toml; force = true; };
-
-	home.file.".config/wallust/templates/vscode" = { source = ./wallust-templates/vscode/vscode; force = true; };
-	home.file.".config/wallust/templates/vscode.json" = { source = ./wallust-templates/vscode/vscode.json; force = true; };
-
-	# Kde Settings
-	home.file.".config/kdeglobals" = { source = ./kde-settings/kdeglobals; force = false; };
-	home.file.".config/dolphinrc" = { source = ./kde-settings/dolphinrc; force = false; };
-
-	# Wallpaper
-	services.awww = {
-		enable = true;
-	};
 
 	# Cliphist
 	services.cliphist = {
@@ -239,7 +223,7 @@
 		enable = true;
 		settings = {
 			general = {
-				import = [ "colors.toml" ];
+				import = [ "themes/noctalia.toml" ];
 			};
 		};
 	};
@@ -275,7 +259,7 @@
 				"window.menuStyle" = "custom";
 				"window.menuBarVisibility" = "visible";
 
-				"workbench.colorTheme" = "Catppuccin Macchiato";
+				"workbench.colorTheme" = "NoctaliaTheme";
 				"workbench.iconTheme" = "catppuccin-perfect-macchiato";
 				"workbench.sideBar.location" = "right";
 				"workbench.startupEditor" = "none";
@@ -429,7 +413,6 @@
 				fixCodeblockGap.enable = true;
 				fixImagesQuality.enable = true;
 				fixSpotifyEmbeds.enable = true;
-				fixYoutubeEmbeds.enable = true;
 				forceOwnerCrown.enable = true;
 				friendInvites.enable = true;
 				fullSearchContext.enable = true;
@@ -480,13 +463,16 @@
 				noReplyMention.enable = true;
 				noSystemBadge.enable = true;
 				notificationTitle.enable = true;
-				openInApp.enable = true;
+				openInApp = {
+					enable = true;
+					steam = true;
+					tidal = true;
+				};
 				pauseInvitesForever.enable = true;
 				permissionFreeWill.enable = true;
 				permissionsViewer.enable = true;
 				petpet.enable = true;
 				pinIcon.enable = true;
-				readAllNotificationsButton.enable = true;
 				reverseImageSearch.enable = true;
 				searchFix.enable = true;
 				sendTimestamps.enable = true;
@@ -505,7 +491,6 @@
 				webScreenShareFixes.enable = true;
 				whoReacted.enable = true;
 				whosWatching.enable = true;
-				youtubeAdblock.enable = true;
 			};
 		};
 		extraConfig.plugins = {

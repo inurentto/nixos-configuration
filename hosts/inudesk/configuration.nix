@@ -6,6 +6,7 @@
 
 	# Nixpkgs
 	nixpkgs.config.allowUnfree = true;
+	nixpkgs.overlays = [ inputs.millennium.overlays.default ];
 
 	# Boot
 	boot = {
@@ -18,24 +19,25 @@
 
 	# Automount
 	fileSystems."/run/media/inurentto/Games" = {
-		device = "/dev/sdb1";
+		device = "/dev/disk/by-uuid/374c1680-bedd-43ad-8f88-acde9f518465";
 		fsType = "btrfs";
 	};
 	fileSystems."/run/media/inurentto/Dedicated Servers" = {
-		device = "/dev/sda1";
+		device = "/dev/disk/by-uuid/1b17c283-eb09-411c-b125-24b0343b19f1";
 		fsType = "btrfs";
 	};
 
 	# Display Manager
-	services.displayManager.sddm = {
+	services.displayManager.noctalia-greeter = {
 		enable = true;
-		wayland.enable = true;
-	};
-
-	# Auto Login
-	services.displayManager.autoLogin = {
-		enable = true;
-		user = "inurentto";
+		settings = {
+			cursor.size = 24;
+			keyboard.layout = "se";
+		};
+		cursorTheme = {
+			package = pkgs.posy-cursors;
+			name = "Posy_Cursor_Black";
+		};
 	};
 
 	# Graphics
@@ -105,6 +107,12 @@
 			"org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
 		};
 	};
+
+	# Network Files
+	services.gvfs.enable = true;
+
+	# Disk Management
+	services.udisks2.enable = true;
 	
 	# UPower
 	services.upower = {
@@ -141,6 +149,7 @@
 	# Steam
 	programs.steam = {
 		enable = true;
+		package = pkgs.millennium-steam;
 		gamescopeSession.enable = true;
 		protontricks.enable = true;
 		remotePlay.openFirewall = true;
@@ -175,6 +184,9 @@
 
 	# System Packages (Separate into modules)
 	environment.systemPackages = with pkgs; [
+		# Shell
+		inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+
 		# File Manager
 		inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
 
@@ -183,6 +195,9 @@
 
 		# Media Player Control
 		playerctl
+
+		# Brightness Control
+		ddcutil
 
 		# Screenshot
 		grimblast
@@ -215,7 +230,7 @@
 	# I DON'T WANT THIS HERE
 	# Most of this is needed for minecraft (prism-launcher)
 	programs.nix-ld = {
-    	enable = true;
+    enable = true;
 		libraries = with pkgs; [
 			# X11
 			libx11

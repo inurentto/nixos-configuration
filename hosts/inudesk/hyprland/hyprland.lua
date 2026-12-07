@@ -6,21 +6,26 @@ hl.monitor({ output = "DP-2", mode = "3840x2160@160", position = "3840x0", scale
 
 -- // Binds
 -- Shell & Tools
-hl.bind(vars.mainMod .. " + HOME", hl.dsp.exec_cmd("inu-shell kill; inu-shell")) -- Reload Shell
-hl.bind(vars.mainMod .. " + SUPER_L", hl.dsp.exec_cmd("inu-shell ipc call launcher open"), { release = true }) -- Open Launcher
-hl.bind(vars.mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprpicker --notify --autocopy --render-inactive")) -- Color Picker
-hl.bind("PRINT", hl.dsp.exec_cmd("grimblast copysave area --freeze --expire-time 8000 --notify")) -- Screenshot
+hl.bind(vars.mainMod .. " + SUPER_L", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"), { release = true }) -- Open Launcher
+hl.bind("PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-region")) -- Screenshot
+hl.bind(vars.mainMod .. " + PRINT", hl.dsp.exec_cmd("noctalia msg plugin noctalia/screen_recorder:service all toggle"))
 
 -- App Shortcuts
 hl.bind(vars.mainMod .. " + T", hl.dsp.exec_cmd("alacritty"))
 hl.bind(vars.mainMod .. " + E", hl.dsp.exec_cmd("luciole"))
 hl.bind(vars.mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
 
--- Media Controls
+-- Media keys
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"))
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"))
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("noctalia msg mic-mute"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"))
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"))
 
 -- // Autostart
 hl.on("hyprland.start", function()
@@ -30,8 +35,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("qpwgraph ~/.audio-setup/patchbay-main.qpwgraph") -- Connect Nodes
 
 	-- Shell
-	hl.exec_cmd("awww-daemon")
-	hl.exec_cmd("inu-shell")
+	hl.exec_cmd("noctalia")
 	hl.exec_cmd("systemctl --user start hypridle")
 	hl.exec_cmd("streamcontroller -b")
 	hl.exec_cmd("openrgb --startminimized -p Main.orp")

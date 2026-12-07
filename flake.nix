@@ -21,11 +21,24 @@
 			url = "github:noctalia-dev/luciole";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+		sone = {
+			url = "github:lullabyX/sone";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+		millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
 
 		# Shell
 		inu-shell = {
 			url = "github:inurentto/inushell-mirror";
 			inputs.nixpkgs.follows = "nixpkgs";
+		};
+		noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+		noctalia-plugins = {
+			url = "github:noctalia-dev/official-plugins";
+			flake = false;
 		};
 	};
 

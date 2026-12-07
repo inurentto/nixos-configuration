@@ -1,6 +1,7 @@
 { config, pkgs, inputs, lib, ... }: {
 	# Module Imports
 	imports = [
+		inputs.noctalia.homeModules.default
 		inputs.nixcord.homeModules.nixcord
 	];
 

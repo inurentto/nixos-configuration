@@ -51,7 +51,7 @@ hl.config({
 		blur = {
 			enabled = true,
 			size = 16,
-			passes = 2,
+			passes = 4,
 
 			ignore_opacity = true,
 			xray = false,
@@ -258,6 +258,7 @@ hl.bind(vars.mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(vars.mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(vars.mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(vars.mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(vars.mainMod .. " + P", hl.dsp.window.pin())
 
 -- Workspaces
 for workspaceIndex = 1, vars.workspaces, 1 do
@@ -269,14 +270,10 @@ end
 hl.bind(vars.mainMod .. " + TAB", hl.dsp.workspace.toggle_special("special"))
 hl.bind(vars.mainMod .. " + SHIFT + TAB", hl.dsp.window.move({ workspace = "special:special" }))
 
--- Volume
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true; repeating = true; })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true; repeating = true; })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true; })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true; })
-
 -- // Rules
 -- Window Rules
+hl.window_rule({ match = { pin = true }, border_size = 1, border_color = "rgb(ff0000)" })
+
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 
 hl.window_rule({ match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false }, no_focus = true })
