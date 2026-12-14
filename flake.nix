@@ -25,7 +25,6 @@
 			url = "github:lullabyX/sone";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-		millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
 
 		# Shell
 		inu-shell = {

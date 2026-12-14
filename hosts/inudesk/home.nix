@@ -246,66 +246,11 @@
 			};
 		};
 	};
-
+	
 	# Visual Studio Code
 	programs.vscode = {
 		enable = true;
 		mutableExtensionsDir = true;
-		profiles.default = {
-			enableUpdateCheck = false;
-			enableExtensionUpdateCheck = false;
-			userSettings = {
-				"window.titleBarStyle" = "native";
-				"window.menuStyle" = "custom";
-				"window.menuBarVisibility" = "visible";
-
-				"workbench.colorTheme" = "NoctaliaTheme";
-				"workbench.iconTheme" = "catppuccin-perfect-macchiato";
-				"workbench.sideBar.location" = "right";
-				"workbench.startupEditor" = "none";
-
-				"explorer.compactFolders" = false;
-				"explorer.confirmDragAndDrop" = false;
-				"explorer.confirmDelete" = false;
-
-				"terminal.external.linuxExec" = "fish";
-				"terminal.integrated.defaultProfile.linux" = "fish";
-				"terminal.integrated.profiles.linux" = {
-					"bash" = {
-						"path" = "bash";
-						"icon" = "terminal-bash";
-					};
-					"zsh" = {
-						"path" = "zsh";
-					};
-					"fish" = {
-						"path" = "fish";
-					};
-					"tmux" = {
-						"path" = "tmux";
-						"icon" = "terminal-tmux";
-					};
-					"pwsh" = {
-						"path" = "pwsh";
-						"icon" = "terminal-powershell";
-					};
-				};
-
-				"editor.fontFamily" = "'JetBrainsMono Nerd Font', monospace";
-				"editor.insertSpaces" = false;
-				"editor.minimap.scale" = 2;
-				"editor.minimap.sectionHeaderFontSize" = 12;
-
-				"chat.disableAIFeatures" = true;
-				"chat.agent.enabled" = false;
-
-				"svelte.enable-ts-plugin" = true;
-
-				"qt-core.showWelcomePageOnActivation" = false;
-
-				"zig.zls.enabled" = "on";
-			};
-		};
 	};
 
 	# Nixcord

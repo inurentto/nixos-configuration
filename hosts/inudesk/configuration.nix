@@ -6,7 +6,6 @@
 
 	# Nixpkgs
 	nixpkgs.config.allowUnfree = true;
-	nixpkgs.overlays = [ inputs.millennium.overlays.default ];
 
 	# Boot
 	boot = {
@@ -149,7 +148,7 @@
 	# Steam
 	programs.steam = {
 		enable = true;
-		package = pkgs.millennium-steam;
+		package = pkgs.steamWithMillennium;
 		gamescopeSession.enable = true;
 		protontricks.enable = true;
 		remotePlay.openFirewall = true;

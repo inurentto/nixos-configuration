@@ -1,8 +1,8 @@
 local vars = require("vars")
 
 -- // Monitors
-hl.monitor({ output = "DP-1", mode = "3840x2160@160", position = "0x0", scale = 1 })
-hl.monitor({ output = "DP-2", mode = "3840x2160@160", position = "3840x0", scale = 1 })
+hl.monitor({ output = "DP-1", mode = "3840x2160@160", position = "0x0", scale = 1, supports_wide_color = -1 })
+hl.monitor({ output = "DP-2", mode = "3840x2160@160", position = "3840x0", scale = 1, supports_wide_color = -1 })
 
 -- // Binds
 -- Shell & Tools

@@ -192,6 +192,7 @@
 		nerd-fonts.profont
 		rubik
 		inter
+		cozette
 	];
 
 	# App Images
