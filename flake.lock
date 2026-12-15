@@ -290,7 +290,6 @@
     },
     "root": {
       "inputs": {
-        "fmod-studio": "fmod-studio",
         "home-manager": "home-manager",
         "inu-shell": "inu-shell",
         "luciole": "luciole",
